@@ -14,7 +14,7 @@ OUTPUT_FILE      = "index.html"
 NOME_CLIENTE     = "Integrador IA"
 LOGO_LETRA       = "IA"
 COR_ACENTO       = "#252F26"
-LANCAMENTO_COD   = "CERTIF-IA"      # filtra campanhas pelo código; "" = ver tudo
+LANCAMENTO_COD   = "CERTIF-IA-JAN27"    # filtra campanhas pelo código; "" = ver tudo
 USAR_PESQUISA    = True            # False = oculta aba Pesquisa no menu e dashboard
 USAR_ORIGEM      = True            # pizza Pago vs Orgânico (classificação por código de oferta)
 FUNIL_TITULO     = "Análise do Funil Pago (Meta Ads)"
