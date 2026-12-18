@@ -59,9 +59,11 @@ EXTRAS_ORIGEM    = "Orgânico"            # Pago | Orgânico (entra no gráfico 
 # comprador (cruzamento feito AQUI no gerador — e-mails nunca vão para o HTML público).
 PRODUTO_CERT = {"nome":"Certificación Integrador IA","apelido":"Ventas Certificación","valor":797}
 # Vendas manuais do produto principal (fora do relatório Hotmart) — ex.: carrito "1 solo pago"
-CERT_VENDAS_EXTRAS = [{"data":"23/09/2026","qtd":1}]
-CERT_NOTA = "* Incluye 1 venta manual (1 solo pago) del 23/09, fuera del reporte Hotmart"
-CERT_INICIO      = "23/09/2026"   # vendas ANTES desta data são teste — ignoradas
+CERT_VENDAS_EXTRAS = []   # Set/26 tinha 1 venda manual em 23/09 (ver backup CERTIF-IA-SET_2026.html)
+CERT_NOTA = ""
+LANCAMENTO_INICIO = "19/12/2026"  # começo do lançamento atual: vendas, upsells e respostas de pesquisa ANTES desta data
+                                  # são do lançamento anterior (backup em "Outras visões") e ficam fora. Atualize ao abrir o carrinho.
+CERT_INICIO  = LANCAMENTO_INICIO   # vendas da Certificación antes desta data ficam fora
 # Upsells do lançamento — identificados pelo CÓDIGO DE OFERTA (o produto pode vender por outras ofertas fora do lançamento)
 UPSELLS = [   # upsell NÃO entra no CAC (só vendas de captação contam lá); entra no Faturamento Total
     {"oferta":"p3fvhage","nome":"Ebook Más IA Menos Chamba","valor":19},
@@ -224,7 +226,10 @@ def load_hotmart():
     df["date"] = pd.to_datetime(g_on(df,col,"Order Date"), errors="coerce")
     df = df.dropna(subset=["date"])
     df["date"] = df["date"].dt.normalize()
+    if LANCAMENTO_INICIO:
+        df = df[df["date"] >= pd.to_datetime(LANCAMENTO_INICIO, dayfirst=True)]
 
+    df = df.copy()
     # ── Valor: fixo por venda (moeda mista na planilha é ignorada) ──
     if VALOR_POR_PRODUTO:
         _fb = float(VALOR_FIXO) if VALOR_FIXO is not None else 0.0
@@ -271,6 +276,7 @@ def load_hotmart():
 
     pago = (df["origem_sck"]=="Pago").sum()
     org  = (df["origem_sck"]=="Orgânico").sum()
+    df["valor"] = pd.to_numeric(df["valor"], errors="coerce").fillna(0.0) if "valor" in df.columns else 0.0
     _vinfo = f"US${VALOR_FIXO:g}/venda fixo" if VALOR_FIXO is not None else "valor da planilha"
     print(f"     {len(df)} vendas | {df['valor'].sum():,.2f} ({_vinfo})")
     print(f"     origem por CÓDIGO DE OFERTA → Pago: {pago} | Orgânico: {org}")
@@ -856,6 +862,7 @@ def load_upsells():
     df=df.copy()
     df["of2"]=g_on(df,col,"Offer Code").astype(str).str.strip().str.lower()
     df["date"]=pd.to_datetime(g_on(df,col,"Order Date"),errors="coerce")
+    if LANCAMENTO_INICIO: df=df[df["date"]>=pd.to_datetime(LANCAMENTO_INICIO,dayfirst=True)]
     df["_sck2"]=g_on(df,col,"Tracking Source SCK").astype(str)
     jorn=_jornada_acceso()
     pais_col = next((c for c in df.columns if _norm_pais(c) in ("pais","country","pais do comprador")), None)
@@ -935,7 +942,17 @@ def _cert_buyer_emails():
         return set()
 
 def load_pesquisa():
-    print("  Lendo pesquisa..."); return pd.read_csv(URL_PES)
+    print("  Lendo pesquisa...")
+    df = pd.read_csv(URL_PES)
+    tc = next((c for c in df.columns if str(c).strip() in ("Carimbo de data/hora","Timestamp","Marca temporal","Fecha","Data")), None)
+    if LANCAMENTO_INICIO and tc is not None:
+        dt = pd.to_datetime(df[tc], errors="coerce", dayfirst=True)
+        antes = int((dt < pd.to_datetime(LANCAMENTO_INICIO, dayfirst=True)).sum())
+        df = df[~(dt < pd.to_datetime(LANCAMENTO_INICIO, dayfirst=True))]
+        if antes: print(f"     {antes} resposta(s) antes de {LANCAMENTO_INICIO} (lançamento anterior) ignorada(s)")
+    elif LANCAMENTO_INICIO:
+        print("     ⚠ pesquisa sem coluna de data: não deu para separar o lançamento anterior")
+    return df
 
 def pesquisa_process(df, hot_qtd):
     # Perguntas dinâmicas: todas as colunas que NÃO são UTM nem de controle
