@@ -57,6 +57,7 @@ EXTRAS_ORIGEM    = "Orgânico"            # Pago | Orgânico (entra no gráfico 
 # Produto PRINCIPAL do lançamento (alto ticket) — página própria com atribuição por jornada.
 # Vendas dele não têm SCK; origem/destino são herdados da compra do Acceso VIP pelo E-MAIL do
 # comprador (cruzamento feito AQUI no gerador — e-mails nunca vão para o HTML público).
+MOSTRAR_CERT = False   # False = oculta as vendas da Certificación neste lançamento; pôr True quando abrir o carrinho
 PRODUTO_CERT = {"nome":"Certificación Integrador IA","apelido":"Ventas Certificación","valor":797}
 # Vendas manuais do produto principal (fora do relatório Hotmart) — ex.: carrito "1 solo pago"
 CERT_VENDAS_EXTRAS = []   # Set/26 tinha 1 venda manual em 23/09 (ver backup CERTIF-IA-SET_2026.html)
@@ -104,6 +105,7 @@ URL_GA   = sheet_url("breakdown-gender-age")
 URL_PT   = sheet_url("breakdown-platform")
 URL_RG   = sheet_url("breakdown-regiao")
 URL_CERT = sheet_url("hotmart-IntegradorIA")
+URL_IDS  = sheet_url("IDs-campanhas")   # ID → nome de campanha/conjunto/anúncio
 URL_CRIAT= sheet_url("Criativos_x_Links")   # aba opcional: colA = nome do criativo, colB = link
 
 # Links fixos dos criativos (FALLBACK embutido — funciona mesmo sem a aba na planilha).
@@ -158,10 +160,49 @@ def pais_code(nome):
 # ══ HOTMART + SCK (carrega primeiro para ter ticket_medio) ══
 import html as _html, urllib.parse as _up
 
+# ══ UTMs POR ID (a partir do CERTIF-IA-JAN27) ══════════
+# SCK novo: fonte~id_campanha~id_anuncio~id_conjunto~codigo~id_campanha (nomes longos quebravam a UTM).
+# A aba "IDs-campanhas" (Stract) traduz cada ID para o nome; o resto do dash segue cruzando por nome.
+_IDS_CACHE = None
+def _ids_nomes():
+    global _IDS_CACHE
+    if _IDS_CACHE is not None: return _IDS_CACHE
+    m = {"campaign":{}, "adset":{}, "ad":{}}
+    try:
+        d = pd.read_csv(URL_IDS, dtype=str).fillna("")     # dtype=str: ID tem 18 dígitos, não pode virar número
+        d.columns = [str(c).strip().lower() for c in d.columns]
+        falta = [c for k in m for c in (k+" id", k+" name") if c not in d.columns]
+        if falta: raise ValueError(f"colunas ausentes: {falta}")   # aba inexistente → gviz devolve outra aba
+        for k in m:
+            m[k] = {i.strip():n.strip() for i,n in zip(d[k+" id"], d[k+" name"]) if i.strip() and n.strip()}
+        print(f"  IDs-campanhas: {len(m['campaign'])} campanhas · {len(m['adset'])} conjuntos · {len(m['ad'])} anúncios")
+    except Exception as e:
+        print(f"  ⚠ aba IDs-campanhas não lida ({e}): vendas com UTM por ID ficam sem nome")
+    _IDS_CACHE = m
+    return m
+
+_IDS_SEM_NOME = set()
+def sck_por_id(s):
+    """SCK com IDs → {source,medium(conjunto),campaign(código),content(anúncio),term(campanha)} já com NOMES.
+    None se não for desse formato. ID ainda fora da aba fica como ID (resolve sozinho na próxima atualização)."""
+    t = _html.unescape(str(s or "")).strip()
+    if "~" not in t: return None
+    p = [x.strip() for x in t.split("~")]
+    if len(p) < 4 or not all(re.fullmatch(r"\d{15,}", x) for x in p[1:4]): return None
+    m = _ids_nomes()
+    def nome(k, i):
+        n = m[k].get(i)
+        if not n: _IDS_SEM_NOME.add((k,i))
+        return n or i
+    return {"source":p[0].lower(), "term":nome("campaign",p[1]), "content":nome("ad",p[2]),
+            "medium":nome("adset",p[3]), "campaign":p[4] if len(p)>4 else ""}
+
 def parse_sck(s):
     """Decodifica o SCK (query string com &amp;) e devolve dict com utm_* + origem."""
     if not isinstance(s,str) or s.strip().lower() in ("","nan"):
         return {"source":"","medium":"","campaign":"","content":"","term":"","origem":"Direto"}
+    pid = sck_por_id(s)
+    if pid: return {**pid, "origem":"Pago"}
     s_limpo = _html.unescape(s).strip()
     # Formato por PONTOS (ex.: "ig.00-MIX-HOT-ALL-MX.CERTIF-IA-SET-26" ou "ig.paid.<id>"):
     # segmento 1 = fonte · 2 = conjunto/medium · 3+ = campanha
@@ -253,7 +294,9 @@ def load_hotmart():
     # País do comprador (coluna "País")
     pais_col = next((c for c in df.columns if _norm_pais(c) in ("pais","country","pais do comprador")), None)
     df["pais"] = df[pais_col].apply(pais_code) if pais_col else ""
-    df["origem_sck"] = df["oferta"].isin(pago_set).map({True:"Pago",False:"Orgânico"})
+    # Pago = oferta de tráfego OU SCK com os IDs do anúncio (veio de um clique em anúncio)
+    _por_id = g_on(df,col,"Tracking Source SCK").apply(lambda s: sck_por_id(s) is not None).astype(bool)
+    df["origem_sck"] = (df["oferta"].isin(pago_set) | _por_id).map({True:"Pago",False:"Orgânico"})
     df["Organico ou Pago"] = df["origem_sck"]
     df["sck_label"] = df.apply(lambda r: (str(r["src"]).upper()+" · "+str(r["med"])) if r["src"]
                                else ((str(r["u_content"])[:22]+" · "+str(r["med"])) if str(r.get("u_content","")).strip() else "Direto / Não rastreado"), axis=1)
@@ -636,6 +679,10 @@ def _class_sck(txt):
     VAZIO = {"us":"","um":"","uc":"","uco":"","ut":""}
     t = str(txt or "").strip()
     if not t or t.lower()=="nan": return "", "", dict(VAZIO)
+    pid = sck_por_id(t)
+    if pid:
+        return "Pago", _lado_txt(" ".join(pid.values()).upper()), {"us":pid["source"],"um":pid["medium"],
+               "uc":pid["campaign"],"uco":pid["content"],"ut":pid["term"]}
     lado = _lado_txt(t.upper())
     if "=" not in t and "." in t and not t.lower().startswith("meta-ads"):
         # Formato por PONTOS: "fonte.conjunto.campanha" ou "criativo.conjunto.campanha"
@@ -689,7 +736,7 @@ def _jornada_acceso():
             if not em or em=="nan": continue
             j = jorn.setdefault(em, {"pago":False,"lado":"","utms":None,"prod":""})
             if not j["prod"]: j["prod"] = str(r.get("Produto",""))
-            if r["oferta"] in pago_set: j["pago"] = True
+            if r["oferta"] in pago_set or sck_por_id(r["_sck"]): j["pago"] = True
             d0 = parse_sck(r["_sck"])
             u0 = {"us":d0.get("source",""),"um":d0.get("medium",""),"uc":d0.get("campaign",""),
                   "uco":d0.get("content",""),"ut":d0.get("term","")}
@@ -728,6 +775,8 @@ def load_cert():
     """Vendas do produto principal. Origem/destino: 1º pela coluna de origem preenchida na aba
     dedicada 'hotmart-CertificacionELF' (UTMs da captura); 2º herdada da compra do Acceso VIP
     via e-mail. Exporta apenas agregados — e-mails nunca vão para o HTML."""
+    if not MOSTRAR_CERT:
+        print("  Cert: oculta neste lançamento (MOSTRAR_CERT = False)"); return None, []
     if not PRODUTO_CERT or _DF_HOT_ALL is None: return None, []
     # ── fonte: aba dedicada; fallback aba hotmart ──
     try:
@@ -1120,6 +1169,8 @@ def main():
     cert_info,cert_raw=load_cert()
     ups_info,ups_raw=load_upsells()
     criat_links=load_criativos_links()
+    if _IDS_SEM_NOME:
+        print(f"  ⚠ {len(_IDS_SEM_NOME)} ID(s) de venda sem nome na aba IDs-campanhas: {sorted(_IDS_SEM_NOME)[:6]}")
     html=inject_all(TEMPLATE_FILE,m_k,m_d,m_dc,m_raw,m_t,m_bd,hot_k,hot_d,h_raw,regiao_raw,cert_info,cert_raw,ups_info,ups_raw,criat_links,pes,ticket)
     Path(OUTPUT_FILE).write_text(html,encoding="utf-8")
     # limpa imgs/: apaga miniaturas que o dashboard não usa mais (o workflow commita as remoções)
