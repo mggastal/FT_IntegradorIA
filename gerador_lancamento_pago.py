@@ -62,7 +62,7 @@ PRODUTO_CERT = {"nome":"Certificación Integrador IA","apelido":"Ventas Certific
 # Vendas manuais do produto principal (fora do relatório Hotmart) — ex.: carrito "1 solo pago"
 CERT_VENDAS_EXTRAS = []   # Set/26 tinha 1 venda manual em 23/09 (ver backup CERTIF-IA-SET_2026.html)
 CERT_NOTA = ""
-LANCAMENTO_INICIO = "19/12/2026"  # começo do lançamento atual: vendas, upsells e respostas de pesquisa ANTES desta data
+LANCAMENTO_INICIO = "28/12/2026"  # começo do lançamento atual: vendas, upsells e respostas de pesquisa ANTES desta data
                                   # são do lançamento anterior (backup em "Outras visões") e ficam fora. Atualize ao abrir o carrinho.
 CERT_INICIO  = LANCAMENTO_INICIO   # vendas da Certificación antes desta data ficam fora
 # Upsells do lançamento — identificados pelo CÓDIGO DE OFERTA (o produto pode vender por outras ofertas fora do lançamento)
