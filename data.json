@@ -5,9 +5,9 @@
   "lancamento": "CERTIF-IA-JAN27",
   "atualizado": "28/12/2026",
   "kpis": {
-    "spend": 0.0,
-    "vendas": 1,
-    "faturamento": 10.0,
-    "cpa": null
+    "spend": 57.29,
+    "vendas": 2,
+    "faturamento": 20.0,
+    "cpa": 57.29
   }
 }
