@@ -62,6 +62,9 @@ PRODUTO_CERT = {"nome":"Certificación Integrador IA","apelido":"Ventas Certific
 # Vendas manuais do produto principal (fora do relatório Hotmart) — ex.: carrito "1 solo pago"
 CERT_VENDAS_EXTRAS = []   # Set/26 tinha 1 venda manual em 23/09 (ver backup CERTIF-IA-SET_2026.html)
 CERT_NOTA = ""
+# Fuso das vendas: o Stract entrega a Hotmart em Brasília (zone -3). O lançamento é no México
+# (CDMX = UTC-6 fixo, sem horário de verão desde 2022) → desloca -3h para o dia bater com o painel.
+FUSO_VENDAS_H = -3
 LANCAMENTO_INICIO = "28/12/2026"  # começo do lançamento atual: vendas, upsells e respostas de pesquisa ANTES desta data
                                   # são do lançamento anterior (backup em "Outras visões") e ficam fora. Atualize ao abrir o carrinho.
 CERT_INICIO  = LANCAMENTO_INICIO   # vendas da Certificación antes desta data ficam fora
@@ -97,6 +100,8 @@ CPM_BOM          = 40.0    # CPM ≤ 7 → verde | 7-12 → amarelo | >12 → ve
 CPM_MEDIO        = 60.0
 
 # ══════════════════════════════════════════════════════
+def _order_dt(s):
+    return pd.to_datetime(s, errors="coerce") + pd.Timedelta(hours=FUSO_VENDAS_H)
 def sheet_url(t): return f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={t}"
 URL_META = sheet_url("meta-ads")
 URL_HOT  = sheet_url("hotmart-AltaDemanda")
@@ -264,7 +269,7 @@ def load_hotmart():
             print(f"     ⚠ nenhuma venda do produto {PRODUTOS_HOTMART} — confira o nome exato")
 
     # ── Data ──
-    df["date"] = pd.to_datetime(g_on(df,col,"Order Date"), errors="coerce")
+    df["date"] = _order_dt(g_on(df,col,"Order Date"))
     df = df.dropna(subset=["date"])
     df["date"] = df["date"].dt.normalize()
     if LANCAMENTO_INICIO:
@@ -793,7 +798,7 @@ def load_cert():
     cert = cert[cert["Produto"]==PRODUTO_CERT["nome"]]
     if len(cert)==0:
         print(f"  Cert: nenhuma venda de {PRODUTO_CERT['nome']}"); return None, []
-    cert["date"] = pd.to_datetime(g_on(cert,col,"Order Date"), errors="coerce")
+    cert["date"] = _order_dt(g_on(cert,col,"Order Date"))
     cert = cert.dropna(subset=["date"])
     if CERT_INICIO:
         ini = pd.to_datetime(CERT_INICIO, dayfirst=True)
@@ -910,7 +915,7 @@ def load_upsells():
     col={c.replace("Sales History ","").strip(): c for c in df.columns}
     df=df.copy()
     df["of2"]=g_on(df,col,"Offer Code").astype(str).str.strip().str.lower()
-    df["date"]=pd.to_datetime(g_on(df,col,"Order Date"),errors="coerce")
+    df["date"]=_order_dt(g_on(df,col,"Order Date"))
     if LANCAMENTO_INICIO: df=df[df["date"]>=pd.to_datetime(LANCAMENTO_INICIO,dayfirst=True)]
     df["_sck2"]=g_on(df,col,"Tracking Source SCK").astype(str)
     jorn=_jornada_acceso()
