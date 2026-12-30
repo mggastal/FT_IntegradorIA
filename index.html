@@ -287,6 +287,53 @@ td.g-utm,th.g-utm{background:rgba(217,119,6,.06);}
 }
 .cfp{font-size:10px;padding:5px 10px;border:1px solid var(--border);border-radius:99px;background:var(--surface);color:var(--muted);cursor:pointer;font-weight:600}
 .cfp.on{background:#0f172a;color:#fff;border-color:#0f172a}
+/* PESQUISA COMPARATIVO */
+.pzc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;}
+.pzc-nota{font-size:11px;color:var(--muted);}
+.pzc-vsel{display:flex;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:3px;}
+.pzc-vlbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted2);padding:0 6px;}
+.pzc-vb{border:0;background:transparent;padding:5px 11px;border-radius:7px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;}
+.pzc-vb.active{background:var(--accent);color:#fff;}
+[data-theme="dark"] .pzc-vb.active{background:var(--text);color:var(--bg);}
+.pzc-bw{position:relative;width:100%;}
+.pzc-one{position:relative;width:100%;margin:6px 0 12px;}
+.pzc-leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--text);}
+.pzc-lg{display:inline-flex;align-items:center;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px 10px;font-size:11px;color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;}
+.pzc-lg:hover{background:var(--surface2);}
+.pzc-lg.off{opacity:.45;text-decoration:line-through;}
+.pzc-lg.off .pzc-dot{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--muted2);}
+.pzc-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:14px;}
+.pzc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;box-shadow:var(--sh);}
+.pzc-row{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:10px 0 12px;align-items:stretch;}
+.pzc-atual,.pzc-ant{border-radius:10px;padding:10px 8px 12px;}
+.pzc-atual{background:#eefaf2;border:2px solid #9fd9b2;box-shadow:var(--sh);}
+.pzc-ant{border:1px dashed var(--border);}
+.pzc-ant-in{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pzc-grp{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted2);text-align:center;margin-bottom:8px;}
+.pzc-atual .pzc-grp{color:#15803d;}
+[data-theme="dark"] .pzc-atual{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.35);}
+[data-theme="dark"] .pzc-atual .pzc-grp{color:#86efac;}
+.pzc-tbl th.atual,.pzc-tbl td.atual{background:#eefaf2;}
+[data-theme="dark"] .pzc-tbl th.atual,[data-theme="dark"] .pzc-tbl td.atual{background:rgba(74,222,128,.07);}
+.pzc-col{display:flex;flex-direction:column;align-items:center;min-width:0;}
+.pzc-ttl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);text-align:center;margin-bottom:6px;}
+.pzc-ttl.atual{color:var(--text);}
+.pzc-n{font-family:'DM Mono',monospace;font-weight:500;color:var(--muted2);margin-left:4px;text-transform:none;}
+.pzc-cw{position:relative;width:100%;max-width:190px;height:170px;}
+.pzc-vazio{height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted2);font-style:italic;padding:0 10px;}
+.pzc-tw{overflow-x:auto;}
+.pzc-tbl{width:100%;border-collapse:collapse;font-size:11px;min-width:420px;}
+.pzc-tbl th{font-size:8px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;padding:5px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border);}
+.pzc-tbl th:first-child,.pzc-tbl td:first-child{text-align:left;}
+.pzc-tbl td{padding:4px 8px;border-bottom:1px solid var(--border);text-align:right;font-family:'DM Mono',monospace;font-size:10px;white-space:nowrap;color:var(--muted);}
+.pzc-tbl td:first-child{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--text);white-space:normal;min-width:170px;}
+.pzc-tbl td.atual{color:var(--text);font-weight:700;}
+.pzc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+@media(max-width:760px){.pzc-row{grid-template-columns:1fr;}}
+@media(max-width:560px){.pzc-ant-in{grid-template-columns:1fr;}}
+.pzc-row.duas{grid-template-columns:1fr 1fr;}
+.pzc-row.duas .pzc-ant-in{grid-template-columns:1fr;}
+@media(max-width:760px){.pzc-row.duas{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -638,7 +685,7 @@ const META_INVEST = 10000;
 const CERT_NOTA = "";
 const CERT_CONV_ENTRADA = null;
 const CERT_CONV_ORIGEM = null;
-const PESQUISA = {"total": 0, "hot_qtd": 59, "graficos": [{"pergunta": "Marca temporal", "opcoes": []}, {"pergunta": "¿En qué rango de edad estás?", "opcoes": []}, {"pergunta": "¿En qué país vives actualmente?", "opcoes": []}, {"pergunta": "Hoy, ¿cómo describes tu situación profesional?", "opcoes": []}, {"pergunta": "¿Cuál es tu trabajo principal hoy?", "opcoes": []}, {"pergunta": "¿Cuántos años llevas haciendo lo que haces hoy?", "opcoes": []}, {"pergunta": "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?", "opcoes": []}, {"pergunta": "¿Cómo describirías en tus propias palabras cómo está tu trabajo/negocio hoy?", "opcoes": []}, {"pergunta": "¿Qué es lo que más te frena hoy para crecer profesionalmente o cobrar más por lo que haces?", "opcoes": []}, {"pergunta": "¿Ya lo intentaste resolver? ¿Qué hiciste y qué pasó?", "opcoes": []}, {"pergunta": "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?", "opcoes": []}, {"pergunta": "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?", "opcoes": []}, {"pergunta": "¿Por qué es importante para ti llegar a ese nivel de ingresos? ¿Qué cambiaría en tu vida si lo lograras?", "opcoes": []}, {"pergunta": "¿Cómo llegaste al Taller?", "opcoes": []}, {"pergunta": "¿Cuánto tiempo llevas conociendo a Cris Urzúa?", "opcoes": []}, {"pergunta": "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)", "opcoes": []}, {"pergunta": "¿Qué fue lo que viste, escuchaste o sentiste que te hizo decir \"esto es para mí\" y registrarte?", "opcoes": []}, {"pergunta": "Si pudiéramos tomar un café tú y yo, ¿qué me preguntarías sobre convertirte en Integrador de IA?", "opcoes": []}, {"pergunta": "¿Con qué correo te registraste al Taller?", "opcoes": []}], "filtros": {"utm_source": [], "utm_medium": [], "utm_campaign": [], "utm_content": [], "Comprador Certificación": []}, "rows": [], "perguntas": ["Marca temporal", "¿En qué rango de edad estás?", "¿En qué país vives actualmente?", "Hoy, ¿cómo describes tu situación profesional?", "¿Cuál es tu trabajo principal hoy?", "¿Cuántos años llevas haciendo lo que haces hoy?", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?", "¿Cómo describirías en tus propias palabras cómo está tu trabajo/negocio hoy?", "¿Qué es lo que más te frena hoy para crecer profesionalmente o cobrar más por lo que haces?", "¿Ya lo intentaste resolver? ¿Qué hiciste y qué pasó?", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?", "¿Por qué es importante para ti llegar a ese nivel de ingresos? ¿Qué cambiaría en tu vida si lo lograras?", "¿Cómo llegaste al Taller?", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)", "¿Qué fue lo que viste, escuchaste o sentiste que te hizo decir \"esto es para mí\" y registrarte?", "Si pudiéramos tomar un café tú y yo, ¿qué me preguntarías sobre convertirte en Integrador de IA?", "¿Con qué correo te registraste al Taller?"]};
+const PESQUISA = {"total": 13, "hot_qtd": 59, "graficos": [{"pergunta": "¿En qué rango de edad estás?", "opcoes": [{"label": "Entre 45 y 54 años", "qtd": 7, "pct": 53.8}, {"label": "55 años o más", "qtd": 4, "pct": 30.8}, {"label": "Entre 35 y 44 años", "qtd": 2, "pct": 15.4}]}, {"pergunta": "¿En qué país vives actualmente?", "opcoes": [{"label": "México", "qtd": 5, "pct": 38.5}, {"label": "Estados Unidos", "qtd": 4, "pct": 30.8}, {"label": "Colombia", "qtd": 3, "pct": 23.1}, {"label": "Ecuador", "qtd": 1, "pct": 7.7}]}, {"pergunta": "Hoy, ¿cómo describes tu situación profesional?", "opcoes": [{"label": "Estoy en proceso de transición profesional", "qtd": 5, "pct": 38.5}, {"label": "Tengo mi propia agencia o negocio (de 1 a 3 personas)", "qtd": 3, "pct": 23.1}, {"label": "Tengo mis propios clientes, cobro por proyecto o mensualidad", "qtd": 2, "pct": 15.4}, {"label": "Combino un empleo fijo con clientes propios", "qtd": 2, "pct": 15.4}, {"label": "Trabajo para una empresa, tengo jefe (sueldo fijo)", "qtd": 1, "pct": 7.7}]}, {"pergunta": "¿Cuántos años llevas haciendo lo que haces hoy?", "opcoes": [{"label": "Más de 10 años", "qtd": 6, "pct": 46.2}, {"label": "Menos de 2 años", "qtd": 3, "pct": 23.1}, {"label": "Entre 5 y 10 años", "qtd": 2, "pct": 15.4}, {"label": "Entre 2 y 5 años", "qtd": 2, "pct": 15.4}]}, {"pergunta": "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?", "opcoes": [{"label": "Menos de USD $1,000 al mes", "qtd": 5, "pct": 38.5}, {"label": "Entre USD $1,000 y $2,000 al mes", "qtd": 3, "pct": 23.1}, {"label": "No genero ingresos o son muy esporádicos", "qtd": 3, "pct": 23.1}, {"label": "Entre USD $2,000 y $3,500 al mes", "qtd": 1, "pct": 7.7}, {"label": "Más de USD $3,500 al mes", "qtd": 1, "pct": 7.7}]}, {"pergunta": "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?", "opcoes": [{"label": "Sí", "qtd": 8, "pct": 61.5}, {"label": "No", "qtd": 5, "pct": 38.5}]}, {"pergunta": "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?", "opcoes": [{"label": "Más de USD $7,000 extra al mes", "qtd": 6, "pct": 46.2}, {"label": "Entre USD $1,000 y $2,000 extra al mes", "qtd": 3, "pct": 23.1}, {"label": "Entre USD $4,000 y $7,000 extra al mes", "qtd": 2, "pct": 15.4}, {"label": "Entre USD $2,000 y $4,000 extra al mes", "qtd": 2, "pct": 15.4}]}, {"pergunta": "¿Cómo llegaste al Taller?", "opcoes": [{"label": "Anuncio en redes (Facebook / Instagram Ads)", "qtd": 7, "pct": 53.8}, {"label": "Instagram de Cris Urzúa", "qtd": 4, "pct": 30.8}, {"label": "Me lo recomendó alguien", "qtd": 1, "pct": 7.7}, {"label": "WhatsApp o grupo de colegas", "qtd": 1, "pct": 7.7}]}, {"pergunta": "¿Cuánto tiempo llevas conociendo a Cris Urzúa?", "opcoes": [{"label": "Recién me acabo de registrar", "qtd": 10, "pct": 76.9}, {"label": "Más de 6 meses, lo sigo desde hace tiempo", "qtd": 3, "pct": 23.1}]}, {"pergunta": "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)", "opcoes": [{"label": "Sí, pero siento que no he recuperado la inversión", "qtd": 7, "pct": 53.8}, {"label": "Sí, varias veces y con buenos resultados", "qtd": 3, "pct": 23.1}, {"label": "Sí, una vez y fue valiosa", "qtd": 2, "pct": 15.4}, {"label": "No, nunca he invertido en formación online", "qtd": 1, "pct": 7.7}]}, {"pergunta": "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?", "opcoes": [{"label": "3", "qtd": 4, "pct": 30.8}, {"label": "2", "qtd": 4, "pct": 30.8}, {"label": "0", "qtd": 3, "pct": 23.1}, {"label": "1", "qtd": 1, "pct": 7.7}, {"label": "4", "qtd": 1, "pct": 7.7}]}], "filtros": {"Comprador Certificación": ["Sí", "No"]}, "rows": [{"¿En qué rango de edad estás?": "Entre 35 y 44 años", "¿En qué país vives actualmente?": "Estados Unidos", "Hoy, ¿cómo describes tu situación profesional?": "Trabajo para una empresa, tengo jefe (sueldo fijo)", "¿Cuántos años llevas haciendo lo que haces hoy?": "Más de 10 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Entre USD $1,000 y $2,000 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "No", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Más de USD $7,000 extra al mes", "¿Cómo llegaste al Taller?": "Instagram de Cris Urzúa", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Más de 6 meses, lo sigo desde hace tiempo", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, una vez y fue valiosa", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "3", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "Entre 45 y 54 años", "¿En qué país vives actualmente?": "México", "Hoy, ¿cómo describes tu situación profesional?": "Tengo mi propia agencia o negocio (de 1 a 3 personas)", "¿Cuántos años llevas haciendo lo que haces hoy?": "Menos de 2 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "No genero ingresos o son muy esporádicos", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "Sí", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Entre USD $4,000 y $7,000 extra al mes", "¿Cómo llegaste al Taller?": "Anuncio en redes (Facebook / Instagram Ads)", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Más de 6 meses, lo sigo desde hace tiempo", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, pero siento que no he recuperado la inversión", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "2", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "Entre 35 y 44 años", "¿En qué país vives actualmente?": "Estados Unidos", "Hoy, ¿cómo describes tu situación profesional?": "Estoy en proceso de transición profesional", "¿Cuántos años llevas haciendo lo que haces hoy?": "Más de 10 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Entre USD $1,000 y $2,000 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "Sí", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Más de USD $7,000 extra al mes", "¿Cómo llegaste al Taller?": "Instagram de Cris Urzúa", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, pero siento que no he recuperado la inversión", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "2", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "Entre 45 y 54 años", "¿En qué país vives actualmente?": "Colombia", "Hoy, ¿cómo describes tu situación profesional?": "Tengo mi propia agencia o negocio (de 1 a 3 personas)", "¿Cuántos años llevas haciendo lo que haces hoy?": "Entre 5 y 10 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Entre USD $2,000 y $3,500 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "Sí", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Más de USD $7,000 extra al mes", "¿Cómo llegaste al Taller?": "Anuncio en redes (Facebook / Instagram Ads)", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, varias veces y con buenos resultados", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "2", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "Entre 45 y 54 años", "¿En qué país vives actualmente?": "México", "Hoy, ¿cómo describes tu situación profesional?": "Estoy en proceso de transición profesional", "¿Cuántos años llevas haciendo lo que haces hoy?": "Menos de 2 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Menos de USD $1,000 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "Sí", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Más de USD $7,000 extra al mes", "¿Cómo llegaste al Taller?": "Instagram de Cris Urzúa", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, varias veces y con buenos resultados", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "0", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "55 años o más", "¿En qué país vives actualmente?": "México", "Hoy, ¿cómo describes tu situación profesional?": "Estoy en proceso de transición profesional", "¿Cuántos años llevas haciendo lo que haces hoy?": "Entre 2 y 5 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "No genero ingresos o son muy esporádicos", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "Sí", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Entre USD $2,000 y $4,000 extra al mes", "¿Cómo llegaste al Taller?": "Anuncio en redes (Facebook / Instagram Ads)", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Más de 6 meses, lo sigo desde hace tiempo", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, pero siento que no he recuperado la inversión", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "1", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "Entre 45 y 54 años", "¿En qué país vives actualmente?": "Estados Unidos", "Hoy, ¿cómo describes tu situación profesional?": "Tengo mis propios clientes, cobro por proyecto o mensualidad", "¿Cuántos años llevas haciendo lo que haces hoy?": "Menos de 2 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Menos de USD $1,000 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "No", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Entre USD $4,000 y $7,000 extra al mes", "¿Cómo llegaste al Taller?": "Me lo recomendó alguien", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, una vez y fue valiosa", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "3", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "Entre 45 y 54 años", "¿En qué país vives actualmente?": "Estados Unidos", "Hoy, ¿cómo describes tu situación profesional?": "Estoy en proceso de transición profesional", "¿Cuántos años llevas haciendo lo que haces hoy?": "Entre 2 y 5 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Menos de USD $1,000 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "No", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Más de USD $7,000 extra al mes", "¿Cómo llegaste al Taller?": "Anuncio en redes (Facebook / Instagram Ads)", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, pero siento que no he recuperado la inversión", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "2", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "55 años o más", "¿En qué país vives actualmente?": "México", "Hoy, ¿cómo describes tu situación profesional?": "Estoy en proceso de transición profesional", "¿Cuántos años llevas haciendo lo que haces hoy?": "Más de 10 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "No genero ingresos o son muy esporádicos", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "No", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Entre USD $1,000 y $2,000 extra al mes", "¿Cómo llegaste al Taller?": "Anuncio en redes (Facebook / Instagram Ads)", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, pero siento que no he recuperado la inversión", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "4", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "55 años o más", "¿En qué país vives actualmente?": "Colombia", "Hoy, ¿cómo describes tu situación profesional?": "Tengo mis propios clientes, cobro por proyecto o mensualidad", "¿Cuántos años llevas haciendo lo que haces hoy?": "Más de 10 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Entre USD $1,000 y $2,000 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "No", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Entre USD $1,000 y $2,000 extra al mes", "¿Cómo llegaste al Taller?": "Anuncio en redes (Facebook / Instagram Ads)", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, pero siento que no he recuperado la inversión", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "0", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "Entre 45 y 54 años", "¿En qué país vives actualmente?": "Ecuador", "Hoy, ¿cómo describes tu situación profesional?": "Combino un empleo fijo con clientes propios", "¿Cuántos años llevas haciendo lo que haces hoy?": "Entre 5 y 10 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Menos de USD $1,000 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "Sí", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Entre USD $2,000 y $4,000 extra al mes", "¿Cómo llegaste al Taller?": "Anuncio en redes (Facebook / Instagram Ads)", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, varias veces y con buenos resultados", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "3", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "55 años o más", "¿En qué país vives actualmente?": "Colombia", "Hoy, ¿cómo describes tu situación profesional?": "Tengo mi propia agencia o negocio (de 1 a 3 personas)", "¿Cuántos años llevas haciendo lo que haces hoy?": "Más de 10 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Más de USD $3,500 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "Sí", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Más de USD $7,000 extra al mes", "¿Cómo llegaste al Taller?": "WhatsApp o grupo de colegas", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "Sí, pero siento que no he recuperado la inversión", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "3", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}, {"¿En qué rango de edad estás?": "Entre 45 y 54 años", "¿En qué país vives actualmente?": "México", "Hoy, ¿cómo describes tu situación profesional?": "Combino un empleo fijo con clientes propios", "¿Cuántos años llevas haciendo lo que haces hoy?": "Más de 10 años", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": "Menos de USD $1,000 al mes", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": "Sí", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": "Entre USD $1,000 y $2,000 extra al mes", "¿Cómo llegaste al Taller?": "Instagram de Cris Urzúa", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": "Recién me acabo de registrar", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": "No, nunca he invertido en formación online", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": "0", "utm_source": null, "utm_medium": null, "utm_campaign": null, "utm_content": null, "Comprador Certificación": "No"}], "perguntas": ["¿En qué rango de edad estás?", "¿En qué país vives actualmente?", "Hoy, ¿cómo describes tu situación profesional?", "¿Cuántos años llevas haciendo lo que haces hoy?", "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?", "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?", "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?", "¿Cómo llegaste al Taller?", "¿Cuánto tiempo llevas conociendo a Cris Urzúa?", "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)", "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?"], "comp": {"rotulos": ["Captação jan/27", "Captação set/26"], "n_src": [307], "q": {"¿En qué rango de edad estás?": {"cats": ["Entre 45 y 54 años", "55 años o más", "Entre 35 y 44 años", "Entre 28 y 34 años", "Menos de 27 años"], "otros": -1, "mp": {"Entre 35 y 44 años": 2, "Entre 45 y 54 años": 0, "55 años o más": 1}, "src": [[138, 61, 81, 22, 5]]}, "¿En qué país vives actualmente?": {"cats": ["México", "Colombia", "Estados Unidos", "Ecuador", "Chile", "Argentina", "España", "Perú"], "otros": -1, "mp": {"Estados Unidos": 2, "México": 0, "Colombia": 1, "Ecuador": 3}, "src": [[170, 75, 37, 6, 11, 4, 3, 1]]}, "Hoy, ¿cómo describes tu situación profesional?": {"cats": ["Estoy en proceso de transición profesional", "Tengo mi propia agencia o negocio (de 1 a 3 personas)", "Trabajo para una empresa, tengo jefe (sueldo fijo)", "Tengo mis propios clientes, cobro por proyecto o mensualidad", "Combino un empleo fijo con clientes propios"], "otros": -1, "mp": {"Trabajo para una empresa, tengo jefe (sueldo fijo)": 2, "Tengo mi propia agencia o negocio (de 1 a 3 personas)": 1, "Estoy en proceso de transición profesional": 0, "Tengo mis propios clientes, cobro por proyecto o mensualidad": 3, "Combino un empleo fijo con clientes propios": 4}, "src": [[114, 64, 77, 27, 25]]}, "¿Cuántos años llevas haciendo lo que haces hoy?": {"cats": ["Más de 10 años", "Menos de 2 años", "Entre 2 y 5 años", "Entre 5 y 10 años"], "otros": -1, "mp": {"Más de 10 años": 0, "Menos de 2 años": 1, "Entre 5 y 10 años": 3, "Entre 2 y 5 años": 2}, "src": [[150, 56, 54, 47]]}, "Hoy, ¿cuánto facturas aproximadamente al mes con tus clientes?": {"cats": ["No genero ingresos o son muy esporádicos", "Menos de USD $1,000 al mes", "Entre USD $1,000 y $2,000 al mes", "Más de USD $3,500 al mes", "Entre USD $2,000 y $3,500 al mes"], "otros": -1, "mp": {"Entre USD $1,000 y $2,000 al mes": 2, "No genero ingresos o son muy esporádicos": 0, "Entre USD $2,000 y $3,500 al mes": 4, "Menos de USD $1,000 al mes": 1, "Más de USD $3,500 al mes": 3}, "src": [[133, 38, 39, 50, 47]]}, "¿Tienes personas que dependen económicamente de ti (pareja, hijos, familia)?": {"cats": ["Sí", "No"], "otros": -1, "mp": {"No": 1, "Sí": 0}, "src": [[247, 60]]}, "¿Cuánto te gustaría generar EXTRA, como mínimo y de forma realista, en los próximos 6 meses?": {"cats": ["Más de USD $7,000 extra al mes", "Entre USD $2,000 y $4,000 extra al mes", "Entre USD $4,000 y $7,000 extra al mes", "Entre USD $1,000 y $2,000 extra al mes"], "otros": -1, "mp": {"Más de USD $7,000 extra al mes": 0, "Entre USD $4,000 y $7,000 extra al mes": 2, "Entre USD $2,000 y $4,000 extra al mes": 1, "Entre USD $1,000 y $2,000 extra al mes": 3}, "src": [[93, 105, 67, 42]]}, "¿Cómo llegaste al Taller?": {"cats": ["Anuncio en redes (Facebook / Instagram Ads)", "Instagram de Cris Urzúa", "Me lo recomendó alguien", "WhatsApp o grupo de colegas", "YouTube", "LINKEDIN", "Lo conocí en un podcast con Sonia Sánchez", "Otros"], "otros": 7, "mp": {"Instagram de Cris Urzúa": 1, "Anuncio en redes (Facebook / Instagram Ads)": 0, "Me lo recomendó alguien": 2, "WhatsApp o grupo de colegas": 3}, "src": [[163, 124, 7, 1, 4, 2, 1, 5]]}, "¿Cuánto tiempo llevas conociendo a Cris Urzúa?": {"cats": ["Recién me acabo de registrar", "Más de 6 meses, lo sigo desde hace tiempo", "Menos de 1 mes", "Entre 1 y 3 meses", "Entre 3 y 6 meses"], "otros": -1, "mp": {"Más de 6 meses, lo sigo desde hace tiempo": 1, "Recién me acabo de registrar": 0}, "src": [[219, 48, 21, 10, 9]]}, "¿Ya has invertido en formación profesional online antes? (cursos, diplomados, mentorías)": {"cats": ["Sí, pero siento que no he recuperado la inversión", "Sí, varias veces y con buenos resultados", "Sí, una vez y fue valiosa", "No, nunca he invertido en formación online"], "otros": -1, "mp": {"Sí, una vez y fue valiosa": 2, "Sí, pero siento que no he recuperado la inversión": 0, "Sí, varias veces y con buenos resultados": 1, "No, nunca he invertido en formación online": 3}, "src": [[147, 82, 32, 46]]}, "Del 0 al 5, ¿qué tan reemplazable te sientes hoy frente a tus clientes?": {"cats": ["0", "1", "2", "3", "4", "5"], "otros": -1, "mp": {"3": 3, "2": 2, "0": 0, "1": 1, "4": 4}, "src": [[38, 33, 74, 102, 42, 18]]}}}};
 const TICKET_MEDIO = 18.37;
 
 // ═══ CONFIG ═══
@@ -678,6 +725,14 @@ let LANG=(function(){
 })();
 const I18N={
   // Menu / topbar
+  // Pesquisa · comparativo
+  'Captação jan/27':'Captación ene/27','Captação set/26':'Captación sep/26',
+  'Respostas':'Respuestas','na pesquisa':'en la encuesta','Taxa Resp./Vendas':'Tasa Resp./Ventas','respostas / vendas':'respuestas / ventas',
+  'Resposta':'Respuesta','Pergunta não existe nesta pesquisa':'La pregunta no existe en esta encuesta',
+  'Δ atual vs anterior':'Δ actual vs anterior',
+  'Clique para ocultar':'Clic para ocultar','Clique para mostrar':'Clic para mostrar',
+  'Atual · filtrável':'Actual · filtrable','Visualização':'Visualización','Pizza':'Torta','Barras':'Barras','Comparativo':'Comparativo','Anteriores · fixas':'Anterior · fija',
+  'Comparativo com pesquisas anteriores · as anteriores são fixas — o filtro de origem altera só':'Comparativo con la encuesta anterior · la anterior es fija, el filtro cambia solo',
   'Métricas Diárias':'Métricas Diarias','Pesquisa':'Encuesta','Lançamento':'Lanzamiento','Outras visões':'Otras vistas','Dash Black 26':'Dash Black 26','Lançamento Jul/26':'Lanzamiento Jul/26','Lançamento Set/26':'Lanzamiento Sep/26','Dash atual':'Dash actual',
   'Ontem':'Ayer','Tudo':'Todo','Rótulos':'Etiquetas','Escuro':'Oscuro','Claro':'Claro',
   // KPIs
@@ -3579,6 +3634,130 @@ function checkAll(check){
   buildPizzas();
 }
 
+// Comparativo: pesquisa atual (filtrável por origem) × pesquisas anteriores (fixas), pergunta a pergunta
+const PZC_CORES={light:['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#008300','#4a3aa7','#e34948'],
+                 dark: ['#3987e5','#d95926','#199e70','#c98500','#d55181','#008300','#9085e9','#e66767']};
+const PZC_OUTROS='#94a3b8';
+// comparativo único: cor = pesquisa (atual verde · captação azul · alunos laranja) — validado (CVD/contraste)
+const PZC_SERIES={light:['#1baf7a','#2a78d6','#eb6834'],dark:['#199e70','#3987e5','#d95926']};
+function buildPesqComparativo(rows){
+  const C=PESQUISA.comp, grid=document.getElementById('pizzaGrid');
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  const pal=dark?PZC_CORES.dark:PZC_CORES.light;
+  const css=getComputedStyle(document.documentElement);
+  const surf=css.getPropertyValue('--surface').trim()||(dark?'#1a1a19':'#fff');
+  const muted=css.getPropertyValue('--muted').trim()||'#6b7280';
+  const gridc=dark?'rgba(255,255,255,.07)':'rgba(0,0,0,.06)';
+  const cor=(q,i)=>i===q.otros?PZC_OUTROS:pal[i%pal.length];
+  const serieCor=PZC_SERIES[dark?'dark':'light'];
+  const rot=C.rotulos||[];
+  const modo=pzcModo();
+  const vis=si=>modo!=='comp'||!pzcOcultas.has(si);   // pesquisas ocultas pela legenda (só no Comparativo)
+  const perg=PESQUISA.perguntas.filter(p=>C.q[p]);
+  // contagens por pergunta: [atual(filtrada), ...anteriores(fixas)]
+  const dados=perg.map(p=>{
+    const q=C.q[p]; const at=new Array(q.cats.length).fill(0);
+    rows.forEach(r=>{const v=r[p]; if(v==null||v==='null'||v==='undefined') return;
+      const i=q.mp[v]!==undefined?q.mp[v]:q.otros; if(i>=0) at[i]++;});
+    return {p,q,series:[at,...q.src]};
+  });
+  const pct=(v,t)=>t>0?(v/t*100):null;
+  const fp=x=>x==null?'—':x.toFixed(1)+'%';
+  Object.keys(PC).filter(k=>k.startsWith('pzc_')).forEach(k=>{try{PC[k].destroy();}catch(e){} delete PC[k];});
+  const btn=(m,l)=>`<button class="pzc-vb${modo===m?' active':''}" onclick="pzcSetModo('${m}')">${t(l)}</button>`;
+  grid.className='pzc-grid';
+  grid.innerHTML=`<div class="pzc-top"><div class="pzc-nota"><span>${t('Comparativo com pesquisas anteriores · as anteriores são fixas — o filtro de origem altera só')}</span> <b>${t(rot[0]||'')}</b></div>
+    <div class="pzc-vsel"><span class="pzc-vlbl">${t('Visualização')}</span>${btn('pizza','Pizza')}${btn('barras','Barras')}${btn('comp','Comparativo')}</div></div>`+
+  dados.map((d,qi)=>{
+    const tots=d.series.map(s=>s?s.reduce((a,b)=>a+b,0):null);
+    const iAl=d.series.length-1; const temDelta=d.series.length>1&&d.series[iAl]&&vis(0)&&vis(iAl);
+    const linhas=d.q.cats.map((c,ci)=>{
+      const ps=d.series.map((s,si)=>s?pct(s[ci],tots[si]):null);
+      const dl=temDelta&&ps[0]!=null&&ps[iAl]!=null?(ps[0]-ps[iAl]):null;
+      return `<tr><td>${modo==='comp'?'':`<span class="pzc-dot" style="background:${cor(d.q,ci)}"></span>`}${c}</td>`+
+        ps.map((x,si)=>vis(si)?`<td class="${si===0?'atual':''}">${d.series[si]?fp(x):'—'}</td>`:'').join('')+
+        (temDelta?`<td>${dl==null?'—':(dl>0?'+':'')+dl.toFixed(1)+' pp'}</td>`:'')+`</tr>`;
+    }).join('');
+    const tabela=`<div class="pzc-tw"><table class="pzc-tbl"><thead><tr><th>${t('Resposta')}</th>${rot.map((r,ri)=>vis(ri)?`<th class="${ri===0?'atual':''}">${modo==='comp'?`<span class="pzc-dot" style="background:${serieCor[ri%serieCor.length]}"></span>`:''}${t(r)}</th>`:'').join('')}${temDelta?`<th>${t('Δ atual vs anterior')}</th>`:''}</tr></thead>
+      <tbody>${linhas}</tbody></table></div>`;
+    if(modo==='comp'){
+      const nVis=d.series.filter((x,si)=>x&&vis(si)).length||1;
+      const h=Math.max(140,d.q.cats.length*(nVis*14+14)+40);
+      const leg=rot.map((r,ri)=>`<button type="button" class="pzc-lg${vis(ri)?'':' off'}" onclick="pzcToggleSerie(${ri})" title="${t(vis(ri)?'Clique para ocultar':'Clique para mostrar')}"><span class="pzc-dot" style="background:${serieCor[ri%serieCor.length]}"></span>${t(r)} <span class="pzc-n">n=${tots[ri]==null?'—':fN(tots[ri])}</span></button>`).join('');
+      return `<div class="pzc-card"><div class="pz-q">${d.p}</div><div class="pzc-leg">${leg}</div>
+        <div class="pzc-one" style="height:${h}px"><canvas id="pzc_${qi}_c"></canvas></div>${tabela}</div>`;
+    }
+    const cols=d.series.map((s,si)=>{
+      const ttl=`<div class="pzc-ttl${si===0?' atual':''}">${t(rot[si]||'')}<span class="pzc-n">n=${tots[si]==null?'—':fN(tots[si])}</span></div>`;
+      if(!s) return `<div class="pzc-col">${ttl}<div class="pzc-vazio">${t('Pergunta não existe nesta pesquisa')}</div></div>`;
+      const hb=Math.max(120,d.q.cats.length*22+16);
+      return `<div class="pzc-col">${ttl}<div class="${modo==='barras'?'pzc-bw':'pzc-cw'}"${modo==='barras'?` style="height:${hb}px"`:''}><canvas id="pzc_${qi}_${si}"></canvas></div></div>`;
+    });
+    const bloco=`<div class="pzc-atual"><div class="pzc-grp">${t('Atual · filtrável')}</div>${cols[0]}</div>`+
+      `<div class="pzc-ant"><div class="pzc-grp">${t('Anteriores · fixas')}</div><div class="pzc-ant-in">${cols.slice(1).join('')}</div></div>`;
+    return `<div class="pzc-card"><div class="pz-q">${d.p}</div><div class="pzc-row${d.series.length===2?' duas':''}">${bloco}</div>${tabela}</div>`;
+  }).join('');
+
+  const tickCurto=(lbl,max)=>{const s=String(lbl);return s.length>max?s.slice(0,max-1)+'…':s;};
+  const eixoPct={grid:{color:gridc},ticks:{color:muted,font:{size:9},callback:v=>v+'%'},beginAtZero:true};
+  dados.forEach((d,qi)=>{
+    const tots=d.series.map(s=>s?s.reduce((a,b)=>a+b,0):0);
+    if(modo==='comp'){
+      const el=document.getElementById(`pzc_${qi}_c`); if(!el) return;
+      const ds=d.series.map((s,si)=>({label:t(rot[si]||''),
+        data:s?s.map(v=>tots[si]>0?+(v/tots[si]*100).toFixed(1):0):d.q.cats.map(()=>null),
+        backgroundColor:serieCor[si%serieCor.length],borderRadius:4,borderSkipped:'start',
+        barPercentage:.9,categoryPercentage:.8})).filter((x,si)=>d.series[si]&&vis(si));
+      PC[el.id]=new Chart(el,{type:'bar',data:{labels:d.q.cats,datasets:ds},
+        options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,
+          scales:{x:{...eixoPct,suggestedMax:Math.min(100,Math.ceil(Math.max(...ds.flatMap(x=>x.data.filter(v=>v!=null)),10)/10)*10+10)},
+                  y:{grid:{display:false},ticks:{color:muted,font:{size:10},autoSkip:false,callback:function(v){return tickCurto(this.getLabelForValue(v),48);}}}},
+          plugins:{legend:{display:false},
+            tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ${ctx.raw==null?'—':ctx.raw.toFixed(1)+'%'}`}},
+            datalabels:{display:ctx=>{const v=ctx.dataset.data[ctx.dataIndex];return showLabels&&v!=null&&v>0;},anchor:'end',align:'end',offset:2,clip:false,color:muted,font:{size:8,weight:'bold'},formatter:v=>v.toFixed(0)+'%'}}}});
+      return;
+    }
+    d.series.forEach((s,si)=>{
+      if(!s) return; const id=`pzc_${qi}_${si}`, el=document.getElementById(id); if(!el) return;
+      const tot=tots[si];
+      if(!tot){el.parentElement.innerHTML=`<div class="pzc-vazio">—</div>`;return;}
+      // escala comum às 3 pesquisas da pergunta (barras comparáveis entre colunas)
+      const maxQ=Math.min(100,Math.max(5,...d.series.map((x,xi)=>x&&tots[xi]?Math.max(...x)/tots[xi]*100:0))*1.12);
+      if(modo==='barras'){
+        const vals=s.map(v=>+(v/tot*100).toFixed(1));
+        PC[id]=new Chart(el,{type:'bar',data:{labels:d.q.cats,datasets:[{data:vals,backgroundColor:d.q.cats.map((_,ci)=>cor(d.q,ci)),borderRadius:4,borderSkipped:'start',barPercentage:.85,categoryPercentage:.9}]},
+          options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:false,
+            layout:{padding:{right:30}},
+            scales:{x:{display:false,beginAtZero:true,max:maxQ},
+                    y:{display:false}},
+            plugins:{legend:{display:false},
+              tooltip:{callbacks:{title:items=>items[0]?.label||'',label:ctx=>`${fN(s[ctx.dataIndex])} (${ctx.raw.toFixed(1)}%)`}},
+              datalabels:{display:ctx=>showLabels&&ctx.dataset.data[ctx.dataIndex]>0,anchor:'end',align:'end',offset:2,clip:false,color:muted,font:{size:8,weight:'bold'},formatter:v=>v.toFixed(0)+'%'}}}});
+        return;
+      }
+      PC[id]=new Chart(el,{type:'doughnut',
+        data:{labels:d.q.cats,datasets:[{data:s,backgroundColor:d.q.cats.map((_,ci)=>cor(d.q,ci)),borderColor:surf,borderWidth:2}]},
+        options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{
+          legend:{display:false},
+          tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${fN(ctx.raw)} (${(ctx.raw/tot*100).toFixed(1)}%)`}},
+          datalabels:{display:ctx=>showLabels&&ctx.dataset.data[ctx.dataIndex]/tot>=0.07,color:'#fff',font:{size:9,weight:'bold'},
+            formatter:v=>(v/tot*100).toFixed(0)+'%'}
+        }}});
+    });
+  });
+  if(typeof LANG!=='undefined'&&LANG==='es'&&typeof translateAll==='function') translateAll();
+}
+const LS_PZC='pzc_modo';
+let pzcOcultas=new Set();   // começa sempre com todas visíveis
+function pzcToggleSerie(si){
+  const n=(PESQUISA.comp?.rotulos||[]).length;
+  if(pzcOcultas.has(si)) pzcOcultas.delete(si);
+  else if(n-pzcOcultas.size>1) pzcOcultas.add(si);   // mantém pelo menos uma visível
+  buildPizzas();
+}
+function pzcModo(){let m='pizza';try{m=localStorage.getItem(LS_PZC)||'pizza';}catch(e){} return ['pizza','barras','comp'].includes(m)?m:'pizza';}
+function pzcSetModo(m){try{localStorage.setItem(LS_PZC,m);}catch(e){} buildPizzas();}
+
 function buildPizzas(){
   if(!PESQUISA) return;
   let rows=PESQUISA.rows;
@@ -3587,6 +3766,7 @@ function buildPizzas(){
     rows=rows.filter(r=>vals.has(pesVal(r,utm)));
   });
   document.getElementById('pesCount').textContent=`${rows.length} respondentes selecionados`;
+  if(PESQUISA.comp&&PESQUISA.comp.q&&Object.keys(PESQUISA.comp.q).length){ buildPesqComparativo(rows); return; }
   const grid=document.getElementById('pizzaGrid');
   grid.innerHTML=PESQUISA.perguntas.map((p,i)=>`
     <div class="pz-card">
