@@ -41,7 +41,8 @@ VALOR_FIXO       = None
 # Ex.: {"Produto A": 29, "Produto B": 10}
 VALOR_POR_PRODUTO = {"Alta Demanda: Acceso VIP": 29, "Alta Demanda: Acceso General": 10}
 # META_INVEST: meta de investimento do lançamento (mostra % no KPI). None = sem meta.
-META_INVEST      = 10000   # meta de investimento do lançamento
+META_INVEST      = 50000   # meta de investimento do lançamento (US$), definida em 30/12/26
+META_ROAS        = 0.55    # meta mínima de ROAS da captação (com upsells): mostra no KPI e define o verde
 # Período inicial do dashboard: 1, 7, 14, 30 ou 0 (Tudo). Lançamento encerrado → 0.
 PERIODO_PADRAO   = 0 
 MOEDA_SIMBOLO    = "$"             # símbolo exibido no dashboard (ex: "$", "US$", "R$")
@@ -87,7 +88,7 @@ LADOS_COMPARATIVO = []   # sem comparativo de lados neste lançamento
 
 CPA_BOM          = 14
 CPA_MEDIO        = 21
-ROAS_BOM         = 0.69
+ROAS_BOM         = META_ROAS   # verde = na meta ou acima
 ROAS_MEDIO       = 0.5
 
 # Metas do funil — define cores (verde/amarelo/vermelho) nas taxas
@@ -1212,6 +1213,7 @@ def inject_all(tpl, meta_k, meta_d, meta_dc, meta_raw_c, meta_t, meta_bd, hot_k,
     html=replace_js_const(html,"PRODUTO_CAPTACAO", PRODUTOS_HOTMART[0] if PRODUTOS_HOTMART and PRODUTOS_HOTMART!=["ALL"] else None)
     html=replace_js_const(html,"CRIAT_LINKS",  criat_links)
     html=replace_js_const(html,"META_INVEST",  META_INVEST)
+    html=replace_js_const(html,"META_ROAS",    META_ROAS)
     html=replace_js_const(html,"PERIOD_DEFAULT", PERIODO_PADRAO)
     html=replace_js_const(html,"CERT_NOTA",    CERT_NOTA)
     html=replace_js_const(html,"CERT_CONV_ENTRADA", CERT_CONV_ENTRADA_DATA)

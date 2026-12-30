@@ -682,6 +682,7 @@ const UPSELLS_RAW   = null;
 const PRODUTO_CAPTACAO = null;
 const CRIAT_LINKS   = null;
 const META_INVEST   = null;
+const META_ROAS = null;
 const CERT_NOTA     = null;
 const CERT_CONV_ENTRADA = null;
 const CERT_CONV_ORIGEM = null;
@@ -1509,7 +1510,7 @@ function renderOverview(){
     <div class="kpi" style="--kc:#059669"><div class="kpi-lbl">Faturamento Total</div><div class="kpi-val" style="font-size:16px;color:#059669">${fR(hotTotF)}</div><div class="kpi-sub">${FONTE_LABEL}</div></div>
     <div class="kpi" style="--kc:${roasCls(roasF)==='cg'?'#059669':roasCls(roasF)==='cw2'?'#d97706':'#dc2626'}">
       <div class="kpi-lbl">ROAS</div><div class="kpi-val ${roasCls(roasF)}">${roasF!=null?roasF.toFixed(2)+'x':'—'}</div>
-      <div class="kpi-sub">${FONTE_LABEL} / Invest.</div></div>
+      <div class="kpi-sub">${META_ROAS>0?('meta ≥ '+META_ROAS.toFixed(2)+'x · '):''}${FONTE_LABEL} / Invest.</div></div>
     <div class="kpi" style="--kc:#334155">
       <div class="kpi-lbl">Vendas</div>
       <div class="kpi-val" style="color:var(--text)">${fN(hotQtdF)}</div>
@@ -1970,9 +1971,9 @@ function renderGeral(){
   // ── KPIs no padrão do relatório ──
   const rc=roasCls(roasFinal); const rcol=rc==='cg'?'#059669':rc==='cw2'?'#d97706':'#dc2626';
   document.getElementById('geralKpis').innerHTML=`
-    <div class="kpi" style="--kc:#334155"><div class="kpi-lbl">Investimento</div><div class="kpi-val" style="font-size:16px;color:var(--text)">${fR(inv)}</div><div class="kpi-sub">Meta Ads</div></div>
+    <div class="kpi" style="--kc:#334155"><div class="kpi-lbl">Investimento</div><div class="kpi-val" style="font-size:16px;color:var(--text)">${fR(inv)}</div><div class="kpi-sub">${(!CERT&&META_INVEST>0)?('meta '+fR(META_INVEST)+' · '+r2(inv/META_INVEST*100).toFixed(1)+'%'):'Meta Ads'}</div></div>
     <div class="kpi" style="--kc:#059669"><div class="kpi-lbl">Faturamento Total</div><div class="kpi-val" style="font-size:16px;color:#059669">${fR(fatTot)}</div><div class="kpi-sub">${fN(linhas.reduce((a,l)=>a+l.q,0))} vendas · todos os produtos</div></div>
-    <div class="kpi" style="--kc:${rcol}"><div class="kpi-lbl">ROAS Final</div><div class="kpi-val ${rc}">${fx(roasFinal)}</div><div class="kpi-sub">TUDO / Invest.</div></div>`;
+    <div class="kpi" style="--kc:${rcol}"><div class="kpi-lbl">ROAS Final</div><div class="kpi-val ${rc}">${fx(roasFinal)}</div><div class="kpi-sub">${(!CERT&&META_ROAS>0)?('meta ≥ '+META_ROAS.toFixed(2)+'x · '):''}${t('TUDO / Invest.')}</div></div>`;
   // ── Gráficos diários empilhados por produto ──
   const diasSet=new Set(); linhas.forEach(l=>l.rows.forEach(r=>diasSet.add(r.d)));
   const dias=[...diasSet].sort((a,b)=>parseDayStr(a)-parseDayStr(b));
